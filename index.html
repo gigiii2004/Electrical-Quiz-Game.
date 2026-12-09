@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electrical Engineering Quiz</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: #1e293b;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: #0284c7;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        #feedback {
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        #next, #restart {
+            background: #16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚡ Electrical Quiz Game ⚡</h1>
+
+    <p>Test Your Electrical Engineering Knowledge!</p>
+
+    <h3 id="question">Welcome to the game!</h3>
+
+    <div id="answers"></div>
+
+    <p id="feedback"></p>
+
+    <p id="score">Score: 0</p>
+
+    <p id="progress"></p>
+
+    <button id="start" onclick="startGame()">
+        Start Game
+    </button>
+
+    <button id="next" onclick="nextQuestion()" hidden>
+        Next Question
+    </button>
+
+    <button id="restart" onclick="startGame()" hidden>
+        Play Again
+    </button>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+    question: "What is the unit of electric current?",
+    answers: ["Volt", "Ampere", "Ohm", "Watt"],
+    correct: "Ampere"
+},
+
+{
+    question: "What is Ohm's Law?",
+    answers: ["V = IR", "P = VI", "I = VR", "R = VI"],
+    correct: "V = IR"
+},
+
+{
+    question: "Which device converts AC into DC?",
+    answers: ["Inverter", "Transformer", "Rectifier", "Motor"],
+    correct: "Rectifier"
+},
+
+{
+    question: "What is the unit of resistance?",
+    answers: ["Watt", "Ohm", "Volt", "Ampere"],
+    correct: "Ohm"
+},
+
+{
+    question: "Which machine converts electrical energy into mechanical energy?",
+    answers: ["Generator", "Motor", "Transformer", "Rectifier"],
+    correct: "Motor"
+},
+
+{
+    question: "What is the frequency of Indian AC supply?",
+    answers: ["25 Hz", "50 Hz", "60 Hz", "100 Hz"],
+    correct: "50 Hz"
+},
+
+{
+    question: "Which transformer is used to increase voltage?",
+    answers: ["Step-down", "Isolation", "Step-up", "Current"],
+    correct: "Step-up"
+},
+
+{
+    question: "What is the unit of electrical power?",
+    answers: ["Joule", "Watt", "Ohm", "Coulomb"],
+    correct: "Watt"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function startGame() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("start").hidden = true;
+    document.getElementById("restart").hidden = true;
+
+    showQuestion();
+}
+
+function showQuestion() {
+
+    answered = false;
+
+    let q = questions[currentQuestion];
+
+    document.getElementById("question").innerText =
+        q.question;
+
+    document.getElementById("feedback").innerText = "";
+
+    document.getElementById("score").innerText =
+        "Score: " + score;
+
+    document.getElementById("progress").innerText =
+        "Question " + (currentQuestion + 1) +
+        " of " + questions.length;
+
+    document.getElementById("next").hidden = true;
+
+    let answerDiv = document.getElementById("answers");
+
+    answerDiv.innerHTML = "";
+
+    q.answers.forEach(answer => {
+
+        let button = document.createElement("button");
+
+        button.innerText = answer;
+
+        button.onclick = () => checkAnswer(answer);
+
+        answerDiv.appendChild(button);
+
+    });
+}
+
+function checkAnswer(answer) {
+
+    if (answered) return;
+
+    answered = true;
+
+    let correct = questions[currentQuestion].correct;
+
+    if (answer === correct) {
+
+        score++;
+
+        document.getElementById("feedback").innerText =
+            "Correct Answer! 🎉";
+
+    } else {
+
+        document.getElementById("feedback").innerText =
+            "Wrong Answer! Correct answer: " + correct;
+
+    }
+
+    document.getElementById("score").innerText =
+        "Score: " + score;
+
+    document.getElementById("next").hidden = false;
+
+    document.querySelectorAll("#answers button").forEach(btn => {
+        btn.disabled = true;
+    });
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+}
+
+function showResult() {
+
+    document.getElementById("question").innerText =
+        "Quiz Completed! ⚡";
+
+    document.getElementById("answers").innerHTML = "";
+
+    document.getElementById("feedback").innerText =
+        "Your final score is " + score +
+        " out of " + questions.length;
+
+    document.getElementById("progress").innerText =
+        "Great job! Keep learning Electrical Engineering.";
+
+    document.getElementById("next").hidden = true;
+
+    document.getElementById("restart").hidden = false;
+
+}
+
+</script>
+
+</body>
+</html>
